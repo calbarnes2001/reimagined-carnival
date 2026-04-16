@@ -1,0 +1,171 @@
+<style>
+    :root {
+        --primary-green: #2ecc71;
+        --trans-dark: rgba(20, 20, 20, 0.95); 
+        --font-clean: 'Montserrat', sans-serif;
+        --text-glow: 0px 2px 10px rgba(0,0,0,0.8);
+    }
+
+    body {
+        font-family: var(--font-clean);
+        margin: 0;
+        background: #000 url('weedland.webp') no-repeat center center fixed;
+        background-size: cover;
+        color: #fff;
+        scroll-behavior: smooth;
+    }
+
+    /* --- NAVIGATION --- */
+    nav {
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center;
+        padding: 20px 8%; 
+        background: var(--trans-dark); 
+        backdrop-filter: blur(10px);
+        position: sticky; 
+        top: 0; 
+        z-index: 1000; 
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .logo-img { height: 80px; width: auto; }
+    .nav-text { letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; opacity: 0.8; }
+
+    /* --- HERO --- */
+    .hero { 
+        height: 60vh; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: center; 
+        align-items: center; 
+        text-align: center; 
+        padding: 0 20px; 
+    }
+    .hero h1 { 
+        font-size: clamp(2.5rem, 10vw, 6rem); 
+        letter-spacing: 15px; 
+        text-transform: uppercase; 
+        margin: 0; 
+        text-shadow: var(--text-glow); 
+    }
+
+    /* --- PRODUCTS GRID --- */
+    #products { padding: 40px 8% 80px; }
+    
+    /* Responsive Grid: auto-fit fills the row, minmax ensures cards don't get too small */
+    .grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+        gap: 40px; 
+        max-width: 1400px; 
+        margin: 0 auto; 
+    }
+
+    .card {
+        background: var(--trans-dark); 
+        border-radius: 15px; 
+        padding: 40px 25px;
+        border: 1px solid rgba(255,255,255,0.05); 
+        text-align: center; 
+        transition: 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.2); }
+
+    /* --- IMAGE ALIGNMENT FIX --- */
+    .img-container { 
+        position: relative; 
+        width: 100%; 
+        height: 320px; 
+        margin: 25px 0; 
+        overflow: hidden; 
+        border-radius: 10px; 
+    }
+    .img-container img { width: 100%; height: 100%; object-fit: contain; transition: 0.5s; }
+
+    .overlay-info {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.9); display: flex; flex-direction: column;
+        justify-content: center; align-items: center; opacity: 0; transition: 0.4s;
+        padding: 20px; box-sizing: border-box; pointer-events: none;
+    }
+    .img-container:hover .overlay-info { opacity: 1; }
+    .overlay-info p { font-size: 0.9rem; letter-spacing: 1px; margin: 5px 0; line-height: 1.6; }
+
+    select {
+        font-family: var(--font-clean); 
+        background: #111; 
+        color: #fff;
+        border: 1px solid #333; 
+        padding: 15px; 
+        margin: 10px 0; 
+        width: 100%;
+        border-radius: 5px; 
+        cursor: pointer; 
+        font-size: 16px; /* Prevents auto-zoom on mobile iOS */
+    }
+
+    .price-txt { font-size: 2rem; font-weight: 800; margin: 20px 0; }
+
+    .buy-btn {
+        background: var(--primary-green); 
+        color: #000; 
+        border: none; 
+        padding: 18px; 
+        width: 100%;
+        font-weight: 800; 
+        text-transform: uppercase; 
+        letter-spacing: 2px;
+        border-radius: 5px; 
+        cursor: pointer; 
+        transition: 0.3s; 
+        position: relative; 
+        z-index: 10;
+    }
+    .buy-btn:hover { background: #fff; transform: scale(1.02); }
+
+    /* --- DARK CHECKOUT MODAL --- */
+    #modal { 
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+        background: rgba(0,0,0,0.9); display: none; align-items: flex-start; 
+        justify-content: center; z-index: 10000; overflow-y: auto;
+        padding-top: 50px;
+    }
+    .modal-box { 
+        background: #0a0a0a; color: #fff; padding: 40px; width: 90%; max-width: 500px; 
+        border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 0 30px rgba(0,0,0,0.5); margin-bottom: 50px;
+    }
+    .modal-box h2 { color: var(--primary-green); text-transform: uppercase; letter-spacing: 4px; margin-top: 0; }
+    #summary { font-size: 1.1rem; padding-bottom: 20px; border-bottom: 1px solid #222; margin-bottom: 20px; }
+
+    .et-details { background: #111; padding: 20px; border-radius: 12px; text-align: left; margin-bottom: 25px; border: 1px solid #222; }
+    .et-row { display: flex; justify-content: space-between; font-size: 0.85rem; margin: 8px 0; }
+    .et-row span { color: #888; text-transform: uppercase; }
+
+    .payment-form input, .payment-form textarea { 
+        width: 100%; padding: 15px; margin: 10px 0; background: #1a1a1a; 
+        border: 1px solid #333; color: #fff; border-radius: 8px; box-sizing: border-box;
+        font-family: var(--font-clean); font-size: 16px;
+    }
+    .payment-form textarea { height: 80px; resize: none; }
+
+    .cancel-btn { 
+        background: none; border: none; color: #555; cursor: pointer; 
+        margin-top: 15px; text-transform: uppercase; font-weight: 800;
+        transition: 0.3s;
+    }
+    .cancel-btn:hover { color: #fff; }
+
+    /* --- MOBILE ADJUSTMENTS --- */
+    @media (max-width: 600px) {
+        nav { padding: 15px 5%; }
+        .logo-img { height: 60px; }
+        .hero { height: 40vh; }
+        .hero h1 { letter-spacing: 5px; }
+        #products { padding: 20px 5%; }
+        .modal-box { padding: 25px; }
+    }
+</style>
